@@ -1,0 +1,96 @@
+# ==========================================
+# PROBLEMA 2: PROMOCIONES DE UN RESTAURANTE
+# ==========================================
+
+# Nombre del estudiante: Camilo Esteban Parra Castro
+# Grupo: 213022_1177
+# Programa: Fundamentos de Programación
+# Centro: UDR Cumaral
+
+# 1. MATRIZ: PRODUCTOS DEL RESTAURANTE
+
+menu = [
+    ["Hamburguesa", "Comida", 18000],
+    ["Pizza", "Comida", 25000],
+    ["Perro caliente", "Comida", 12000],
+    ["Limonada", "Bebida", 8000],
+    ["Jugo natural", "Bebida", 10000],
+    ["Brownie", "Postre", 15000]
+]
+
+# 2. MODULOS: FUNCION PARA CALCULAR EL PRECIO FINAL
+
+def calcular_precio_final(precio_base, descuento):
+    precio_final = precio_base - (precio_base * descuento)
+    return precio_final
+
+
+# 3. LOGICA DE NEGOCIO
+
+categoria_objetivo = "Comida"
+umbral = 15000
+descuento = 0.15
+
+
+def mostrar_menu():
+    print("\n======= RESTAURANTE =======")
+    print("1. Consultar promociones")
+    print("2. Mostrar todos los productos")
+    print("3. Salir")
+    print("===========================")
+
+
+def consultar_productos():
+
+    print("\n======= PROMOCIONES =======")
+
+    for producto in menu:
+
+        nombre = producto[0]
+        categoria = producto[1]
+        precio_base = producto[2]
+
+        if categoria == categoria_objetivo and precio_base > umbral:
+            precio_final = calcular_precio_final(precio_base, descuento)
+        else:
+            precio_final = precio_base
+
+        print("\nProducto:", nombre)
+        print("Precio base: $", precio_base)
+        print("Precio final: $", round(precio_final, 2))
+
+        if precio_final < precio_base:
+            print("Descuento aplicado: 15%")
+        else:
+            print("Sin promocion")
+
+
+# 4. SALIDA: MENU PRINCIPAL
+
+opcion = 0
+
+while opcion != 3:
+
+    mostrar_menu()
+
+    try:
+        opcion = int(input("Seleccione una opcion: "))
+
+        if opcion == 1:
+            consultar_productos()
+
+        elif opcion == 2:
+            print("\n======= TODOS LOS PRODUCTOS =======")
+
+            for producto in menu:
+                print(producto[0], "-", producto[1],
+                      "- Precio: $", producto[2])
+
+        elif opcion == 3:
+            print("\nGracias por utilizar el sistema.")
+
+        else:
+            print("\nOpcion no valida. Intente nuevamente.")
+
+    except ValueError:
+        print("\nError: debe ingresar un numero.")
